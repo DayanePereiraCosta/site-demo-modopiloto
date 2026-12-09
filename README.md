@@ -1,7 +1,7 @@
-# ☀️ Aurora Financeira
+# ☀️ Modo Piloto Consultoria
 ### Atendimento financeiro inteligente com Inteligência Artificial e AWS
 
-O **Aurora Financeira** é um projeto demonstrativo de atendimento financeiro digital que utiliza Inteligência Artificial e serviços AWS para oferecer uma experiência de atendimento mais simples, rápida e eficiente.
+O **Modo Piloto Consultoria** é um projeto demonstrativo de atendimento financeiro digital que utiliza Inteligência Artificial e serviços AWS para oferecer uma experiência de atendimento mais simples, rápida e eficiente.
 
 Por meio de uma conversa natural, o cliente pode escrever o que precisa e o assistente virtual interpreta sua solicitação, identifica sua intenção e direciona o atendimento adequado.
 
@@ -62,7 +62,7 @@ A partir da intenção identificada, o fluxo de atendimento direciona a solicita
 
 ## 🧪 Como testar
 
-1. Acesse o [Aurora Financeira]( https://dayanepereiracosta.github.io/site-demo-modopiloto/).
+1. Acesse o [Modo Piloto Consultoria]( https://dayanepereiracosta.github.io/site-demo-modopiloto/).
 2. Clique no ícone de chat no canto inferior direito.
 3. Inicie uma conversa.
 4. Escreva sua solicitação em linguagem natural.
