@@ -5,102 +5,92 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Modo Piloto Consultoria Financeira | Demonstração de atendimento por chat</title>
 <meta name="description" content="Página de demonstração de atendimento financeiro por chat da Modo Piloto Consultoria Financeira, com Amazon Connect.">
-<meta name="theme-color" content="#000000">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root{
-    --black:#000000;
     --gold:#EDAF5B;
-    --gold-dark:#d99a42;
-    --ink:#161616;
-    --muted:#5b5b5b;
-    --paper:#ffffff;
-    --bg:#f6f4ef;
-    --line:#e4e0d6;
-    --display:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
-    --body:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    --gold-dark:#D99A42;
+    --gold-soft:#FDF3E1;
+    --ink:#1A1A1A;
+    --muted:#5E5E5E;
+    --bg:#F7F6F3;
+    --paper:#FFFFFF;
+    --line:#E7E5E0;
+    --font:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
-  body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);line-height:1.6}
-  a:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  html{scroll-behavior:smooth;scroll-padding-top:84px}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);line-height:1.65;-webkit-font-smoothing:antialiased}
+  a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
   .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
 
-  /* Faixa de corrida: preto + dourado, igual à identidade da marca */
-  .stripe{height:14px;background:linear-gradient(var(--black) 0 4px,var(--gold) 4px 10px,var(--black) 10px 14px)}
-  .checker{height:20px;background:conic-gradient(#000 25%,#fff 0 50%,#000 0 75%,#fff 0) 0 0/20px 20px}
-
   /* Topo */
-  header{background:var(--black);position:sticky;top:0;z-index:20}
-  header .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
-  .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none}
-  .mark{font-family:var(--display);font-style:italic;font-weight:800;font-size:26px;line-height:1;background:var(--gold);color:var(--black);padding:6px 12px 6px 9px;transform:skewX(-8deg);display:inline-block}
-  .brand-name{font-family:var(--display);font-style:italic;font-weight:700;font-size:20px;line-height:1.05;letter-spacing:.2px}
-  .brand-name small{display:block;font-family:var(--body);font-style:normal;font-weight:500;font-size:11.5px;color:#bdbdbd;letter-spacing:.3px}
+  header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  header .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
+  .mark{width:40px;height:40px;border-radius:10px;background:var(--gold);color:var(--ink);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .brand-name{font-weight:700;font-size:17px;line-height:1.2}
+  .brand-name small{display:block;font-weight:500;font-size:12.5px;color:var(--muted)}
   nav{display:flex;align-items:center;gap:26px}
-  nav a{color:#d8d8d8;text-decoration:none;font-size:15px;font-weight:500}
-  nav a:hover{color:var(--gold)}
-  nav .btn-small{background:var(--gold);color:var(--black);padding:9px 18px;border-radius:6px;font-weight:600}
-  nav .btn-small:hover{background:var(--gold-dark);color:var(--black)}
+  nav a{color:var(--muted);text-decoration:none;font-size:15px;font-weight:500}
+  nav a:hover{color:var(--ink)}
+  nav .btn-small{background:var(--gold);color:var(--ink);padding:9px 18px;border-radius:8px;font-weight:600}
+  nav .btn-small:hover{background:var(--gold-dark);color:var(--ink)}
 
   /* Hero */
-  .hero{background:var(--black);color:#fff;padding:64px 0 72px}
-  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-  .badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:4px 14px;font-size:13px;font-weight:500;margin-bottom:20px}
-  .hero h1{font-family:var(--display);font-style:italic;font-weight:800;font-size:60px;line-height:1;margin:0 0 20px;letter-spacing:.2px}
-  .hero p{font-size:18px;color:#cfcfcf;max-width:520px;margin:0 0 30px}
-  .btn{display:inline-block;background:var(--gold);color:var(--black);text-decoration:none;font-weight:600;padding:14px 28px;border-radius:6px;transition:background .15s}
+  .hero{padding:72px 0 80px;background:linear-gradient(180deg,var(--gold-soft) 0%,var(--paper) 100%)}
+  .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+  .badge{display:inline-block;background:var(--paper);border:1px solid var(--gold);color:var(--ink);border-radius:999px;padding:5px 14px;font-size:13px;font-weight:500;margin-bottom:20px}
+  .hero h1{font-size:46px;line-height:1.1;font-weight:800;letter-spacing:-.02em;margin:0 0 18px;color:var(--ink)}
+  .hero p{font-size:18px;color:var(--muted);max-width:500px;margin:0 0 30px}
+  .btn{display:inline-block;background:var(--gold);color:var(--ink);text-decoration:none;font-weight:600;padding:14px 28px;border-radius:10px;transition:background .15s}
   .btn:hover{background:var(--gold-dark)}
-  .btn-ghost{background:transparent;color:#fff;border:1px solid #555;margin-left:10px}
-  .btn-ghost:hover{background:#1c1c1c}
+  .btn-ghost{background:transparent;border:1px solid #CFCCC4;margin-left:10px}
+  .btn-ghost:hover{background:var(--paper)}
 
   /* Simulação da conversa */
-  .chat{background:#121212;border:1px solid #2b2b2b;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-  .chat-top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--gold);color:var(--black);font-weight:600;font-size:15px}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--black)}
+  .chat{background:var(--paper);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 12px 36px rgba(26,26,26,.10)}
+  .chat-top{display:flex;align-items:center;gap:10px;padding:14px 18px;background:var(--gold);color:var(--ink);font-weight:600;font-size:15px}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--ink)}
   .chat-body{padding:18px;display:flex;flex-direction:column;gap:10px}
-  .msg{max-width:84%;padding:10px 14px;border-radius:12px;font-size:14.5px;line-height:1.45}
-  .msg.bot{background:#232323;color:#eee;border-bottom-left-radius:3px}
-  .msg.me{background:var(--gold);color:var(--black);align-self:flex-end;border-bottom-right-radius:3px;font-weight:500}
+  .msg{max-width:85%;padding:10px 14px;border-radius:14px;font-size:14.5px;line-height:1.45}
+  .msg.bot{background:#F1F0EC;color:var(--ink);border-bottom-left-radius:4px}
+  .msg.me{background:var(--gold-soft);border:1px solid var(--gold);color:var(--ink);align-self:flex-end;border-bottom-right-radius:4px}
   .opts{display:flex;gap:8px;flex-wrap:wrap}
-  .opt{border:1px solid var(--gold);color:var(--gold);border-radius:999px;padding:5px 13px;font-size:13px}
+  .opt{border:1px solid var(--gold);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 13px;font-size:13px;font-weight:500}
 
   /* Seções */
-  section{padding:72px 0}
-  h2{font-family:var(--display);font-style:italic;font-weight:800;font-size:40px;line-height:1.05;margin:0 0 10px;color:var(--black)}
-  .lead{color:var(--muted);margin:0 0 36px;max-width:560px}
+  section{padding:76px 0}
+  h2{font-size:32px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 10px;color:var(--ink)}
+  .lead{color:var(--muted);margin:0 0 38px;max-width:560px}
 
   .services{background:var(--bg)}
   .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:22px}
-  .card{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--black);border-radius:4px 4px 14px 14px;padding:26px}
-  .card:nth-child(2){border-top-color:var(--gold)}
-  .icon{width:46px;height:46px;background:var(--black);color:var(--gold);border-radius:10px;display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:28px}
+  .icon{width:48px;height:48px;background:var(--gold-soft);color:var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:16px}
   .icon svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-  .card h3{margin:0 0 6px;font-size:18px;color:var(--black)}
+  .card h3{margin:0 0 6px;font-size:18px;font-weight:600;color:var(--ink)}
   .card p{margin:0;color:var(--muted);font-size:15px}
 
   /* Passos (aqui a numeração faz sentido: é uma sequência) */
-  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
-  .steps li{counter-increment:s;position:relative;padding-top:58px;color:var(--muted);font-size:15px}
-  .steps li::before{content:counter(s);position:absolute;top:0;left:0;width:44px;height:44px;background:var(--black);color:var(--gold);font-family:var(--display);font-style:italic;font-weight:800;font-size:26px;display:flex;align-items:center;justify-content:center;transform:skewX(-8deg)}
-  .steps li::after{content:"";position:absolute;top:21px;left:56px;right:-12px;height:3px;background:var(--gold)}
+  .steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+  .steps li{counter-increment:s;position:relative;padding-top:60px;color:var(--muted);font-size:15px}
+  .steps li::before{content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center}
+  .steps li::after{content:"";position:absolute;top:20px;left:54px;right:-12px;height:2px;background:var(--line)}
   .steps li:last-child::after{display:none}
-  .steps b{display:block;color:var(--black);font-size:17px;margin-bottom:2px}
+  .steps b{display:block;color:var(--ink);font-size:17px;font-weight:600;margin-bottom:2px}
 
-  .demo{background:var(--black);color:#fff}
-  .demo h2{color:#fff}
-  .demo .lead{color:#c4c4c4}
-  .note{background:#1a1a1a;border-left:5px solid var(--gold);border-radius:6px;padding:16px 20px;font-size:14.5px;color:#e6e6e6;max-width:640px}
-  .note strong{color:var(--gold)}
+  .demo{background:var(--gold-soft)}
+  .note{background:var(--paper);border:1px solid var(--gold);border-radius:12px;padding:16px 20px;font-size:14.5px;color:var(--ink);max-width:640px}
 
-  footer{background:var(--black);color:#a8a8a8;padding:30px 0;font-size:13.5px}
-  footer strong{color:#fff}
+  footer{background:var(--bg);border-top:1px solid var(--line);color:var(--muted);padding:30px 0;font-size:13.5px}
+  footer strong{color:var(--ink)}
 
   @media(max-width:860px){
-    .hero .wrap{grid-template-columns:1fr}
-    .hero h1{font-size:46px}
+    .hero .wrap{grid-template-columns:1fr;gap:40px}
+    .hero h1{font-size:36px}
     nav a:not(.btn-small){display:none}
     .steps li::after{display:none}
   }
@@ -113,7 +103,6 @@
 <body>
 
 <header>
-  <div class="stripe"></div>
   <div class="wrap">
     <a class="brand" href="#inicio" aria-label="Modo Piloto Consultoria Financeira">
       <span class="mark">MP</span>
@@ -151,7 +140,6 @@
     </div>
   </div>
 </div>
-<div class="checker"></div>
 
 <section id="servicos" class="services">
   <div class="wrap">
@@ -198,13 +186,11 @@
   </div>
 </section>
 
-<div class="checker"></div>
 <footer>
   <div class="wrap">
     <strong>Modo Piloto Consultoria Financeira</strong> &middot; Página de demonstração de uma solução de atendimento em nuvem (Amazon Connect, AWS Lambda, Supabase e Amazon SES). Todos os dados exibidos são fictícios.
   </div>
 </footer>
-<div class="stripe"></div>
 
 <script type="text/javascript">
   (function(w, d, x, id){
@@ -215,7 +201,7 @@
     d.getElementsByTagName('head')[0].appendChild(s);
     w[x] =  w[x] || function() { (w[x].ac = w[x].ac || []).push(arguments) };
   })(window, document, 'amazon_connect', '1cd7907b-ca3d-4d53-852f-910212c59bf9');
-  amazon_connect('styles', { iconType: 'CHAT', openChat: { color: '#EDAF5B', backgroundColor: '#000000' }, closeChat: { color: '#EDAF5B', backgroundColor: '#000000'} });
+  amazon_connect('styles', { iconType: 'CHAT', openChat: { color: '#1A1A1A', backgroundColor: '#EDAF5B' }, closeChat: { color: '#1A1A1A', backgroundColor: '#EDAF5B'} });
   amazon_connect('snippetId', 'QVFJREFIaDRobWZ4TDRrQys5SXJsU0RsT2NjaHpDOEQvN3ZqSEZkQWdhY1I3SUhoUXdHZlpRTnFPa212dUpEcXBiNnVyNWVNQUFBQWJqQnNCZ2txaGtpRzl3MEJCd2FnWHpCZEFnRUFNRmdHQ1NxR1NJYjNEUUVIQVRBZUJnbGdoa2dCWlFNRUFTNHdFUVFNOUZiVFQ1TXFLdUhZdVFSdkFnRVFnQ3VNaTVBSjJ4ZnRBS0dNR05nMTRzL0xrUU9uRGNUSFIwY1I5WGxzbk5VMUVmOVU4NHNOTjRsRitzckQ6OlZZR0NQblpMRVU5Tm5LRTYxT2cwMTFvTUVtK0hkaVAzOGNxMEpMMWlMWmZOSUJZb2ovNGRJL0RuVWloM085V3gyS2xVWkQ4dkM5R0RzdEI5V2FzVGIzQ2MvYUF1eGw2cHVRUW40aC91TThtL09UOGNvaWphUkZhN1I3WW03VjQ2aWlEWFk2TTBVMFNObHNiRFhIaHU0Vk51bU5lU0V3OD0=');
   amazon_connect('supportedMessagingContentTypes', [ 'text/plain', 'text/markdown', 'application/vnd.amazonaws.connect.message.interactive', 'application/vnd.amazonaws.connect.message.interactive.response' ]);
 </script>
