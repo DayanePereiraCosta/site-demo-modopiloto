@@ -1,4 +1,4 @@
-# ☀️ Modo Piloto Consultoria
+#  Modo Piloto Consultoria
 ### Atendimento financeiro inteligente com Inteligência Artificial e AWS
 
 O **Modo Piloto Consultoria** é um projeto demonstrativo de atendimento financeiro digital que utiliza Inteligência Artificial e serviços AWS para oferecer uma experiência de atendimento mais simples, rápida e eficiente.
